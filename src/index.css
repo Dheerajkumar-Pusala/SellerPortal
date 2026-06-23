@@ -1,0 +1,41 @@
+@import "tailwindcss";
+@import "tailwindcss";
+
+body{
+  background:#FBF7F2;
+  color:#1E1612;
+  font-family: Inter, sans-serif;
+}
+
+.heading-font{
+  font-family: "Playfair Display", serif;
+}
+
+.primary-btn{
+  background:#8B3A2A;
+  color:white;
+}
+
+.primary-btn:hover{
+  background:#6D2D22;
+}
+
+.secondary-btn{
+  border:1px solid #8B3A2A;
+  color:#8B3A2A;
+}
+
+.secondary-btn:hover{
+  background:#8B3A2A;
+  color:white;
+}
+
+.portal-card{
+  background:white;
+  border-radius:24px;
+  border:1px solid #F0E6D8;
+}
+
+.portal-card:hover{
+  border-color:#D4A24C;
+}
