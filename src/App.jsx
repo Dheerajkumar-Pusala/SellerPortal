@@ -17,11 +17,11 @@ import SellerProfile from "./pages/SellerProfile";
 function App() {
   return (
     <Routes>
-      {/* Auth Pages (Layout లేకుండా విడిగా మొబైల్ & ల్యాప్‌టాప్‌లో ఓపెన్ అవుతాయి) */}
+    
       <Route path="/" element={<Login />} />
       <Route path="/register" element={<Register />} />
 
-      {/* Seller Portal Pages (మనం అప్‌డేట్ చేసిన రెస్పాన్సివ్ లేఅవుట్ దీనికి అప్లై అవుతుంది) */}
+      
       <Route element={<Layout />}>
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/add-product" element={<AddProduct />} />

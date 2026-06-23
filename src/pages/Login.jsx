@@ -30,12 +30,10 @@ function Login() {
   };
 
   return (
-    // బ్యాక్‌గ్రౌండ్ కలర్‌ని కాస్త సాఫ్ట్‌గా మరియు మొబైల్ ఫ్రెండ్లీగా మార్చాం
+    
     <div className="min-h-screen bg-[#FAF6F0] flex items-center justify-center p-4 sm:p-8 selection:bg-[#8B3A2A]/20">
       
-      {/* మొబైల్స్ (w-full), టాబ్లెట్స్ (sm:max-w-md) లలో పర్ఫెక్ట్ విడ్త్ ఉండటానికి క్లాసెస్.
-        అందమైన గ్లాస్ అండ్ సాఫ్ట్ షాడో ఎఫెక్ట్ (shadow-[0_8px_30px_rgb(0,0,0,0.04)]) యాడ్ చేసాం.
-      */}
+      
       <div className="w-full sm:max-w-md bg-white rounded-[28px] shadow-[0_8px_30px_rgba(139,58,42,0.06)] border border-[#EFE6DB] p-6 sm:p-10 transition-all">
         
         {/* HEADER */}
@@ -65,7 +63,7 @@ function Login() {
               placeholder="name@store.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              // ఫోకస్ చేసినప్పుడు రింగ్ కలర్ స్మూత్‌గా మారేలా (transition-all, focus:ring-[#8B3A2A]/20)
+              
               className="w-full px-4 py-3.5 bg-[#FDFBF9] border border-[#EFE6DB] rounded-2xl text-sm text-[#1E1612] placeholder-gray-300 focus:outline-none focus:border-[#8B3A2A] focus:ring-4 focus:ring-[#8B3A2A]/5 transition-all"
               required
             />

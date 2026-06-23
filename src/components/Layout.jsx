@@ -10,13 +10,13 @@ function Layout() {
     window.location.href = "/";
   };
 
-  // క్లిక్ చేసినప్పుడు మొబైల్ మెనూ ఆటోమేటిక్‌గా క్లోజ్ అవ్వడానికి
+ 
   const closeMobileMenu = () => setIsMobileOpen(false);
 
   return (
     <div className="flex flex-col md:flex-row min-h-screen bg-[#FBF7F2]">
       
-      {/* 1. MOBILE NAVBAR (మొబైల్ స్క్రీన్స్‌లో మాత్రమే పైన కనిపిస్తుంది) */}
+      
       <div className="md:hidden bg-white border-b border-[#F0E6D8] p-4 flex justify-between items-center shadow-sm sticky top-0 z-50">
         <div>
           <h1
@@ -39,7 +39,7 @@ function Layout() {
         </button>
       </div>
 
-      {/* 2. SIDEBAR (మొబైల్‌లో డ్రాప్‌డౌన్ లాగా, ల్యాప్‌టాప్‌లో సైడ్‌బార్ లాగా పనిచేస్తుంది) */}
+      
       <div
         className={`
           ${isMobileOpen ? "block" : "hidden"} 
@@ -48,7 +48,7 @@ function Layout() {
         `}
       >
         <div>
-          {/* ల్యాప్‌టాప్‌లో మాత్రమే కనిపించే హెడర్ */}
+          
           <div className="hidden md:block">
             <h1
               className="text-3xl font-bold text-[#8B3A2A] mb-2"
@@ -103,7 +103,7 @@ function Layout() {
         </div>
       </div>
 
-      {/* 3. MAIN CONTENT CONTAINER (యాప్ పేజీలన్నీ ఇక్కడే లోడ్ అవుతాయి) */}
+      
       <div className="flex-1 p-4 md:p-8 max-w-full overflow-x-hidden">
         <Outlet />
       </div>

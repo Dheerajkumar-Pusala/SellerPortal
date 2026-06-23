@@ -16,7 +16,7 @@ function Dashboard() {
   const [dimensions1, setDimensions1] = useState({ width: 0, height: 250 });
   const [dimensions2, setDimensions2] = useState({ width: 0, height: 250 });
 
-  // బ్రౌజర్ కరెక్ట్ విడ్త్ కాలిక్యులేట్ చేసాకే చార్ట్ సైజ్ సెట్ అవుతుంది (No more -1 error)
+ 
   useEffect(() => {
     const observeTarget = (target, setDimensions) => {
       if (!target) return;

@@ -127,7 +127,7 @@ export default function Earnings() {
           >
             Monthly Earnings
           </h2>
-          {/* విడ్త్ ఇష్యూ రాకుండా ఉండటానికి టేబుల్ లాగే చార్ట్‌ని కూడా లోపల స్క్రోల్ అవ్వగలిగేలా క్లీన్‌గా ఉంచాం */}
+          
           <div className="w-full overflow-x-auto text-xs font-mono">
             <AreaChart 
               width={550} 

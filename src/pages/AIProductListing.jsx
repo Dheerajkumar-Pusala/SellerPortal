@@ -8,7 +8,6 @@ export default function AIProductListing() {
   const [generated, setGenerated] = useState(null);
   const [recording, setRecording] = useState(false);
 
-  // మైక్రోఫోన్ స్ట్రీమ్‌ను ట్రాక్ చేయడానికి useRef ఉపయోగించాం
   const mediaStreamRef = useRef(null);
 
   const languages = [
@@ -32,13 +31,11 @@ export default function AIProductListing() {
     const updatedFiles = [...images, ...files];
     setImages(updatedFiles);
 
-    // కొత్త ఫైల్స్ యాడ్ అయినప్పుడు మాత్రమే కొత్త ప్రివ్యూ యుఆర్‌ఎల్‌లను క్రియేట్ చేస్తున్నాం
     const updatedPreviews = updatedFiles.map((f) => URL.createObjectURL(f));
     setPreviews(updatedPreviews);
   };
 
   const removeImage = (index) => {
-    // మెమరీ లీక్ అవ్వకుండా తొలగించే ఇమేజ్ యొక్క Object URLని క్లీన్ చేస్తున్నాం
     if (previews[index]) {
       URL.revokeObjectURL(previews[index]);
     }
@@ -53,14 +50,13 @@ export default function AIProductListing() {
   const startRecording = async () => {
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      mediaStreamRef.current = stream; // స్ట్రీమ్‌ను స్టోర్ చేసాం
+      mediaStreamRef.current = stream; 
       setRecording(true);
 
       setTimeout(() => {
         setRecording(false);
         setDescription("Voice captured product description (demo)");
         
-        // రికార్డింగ్ అయిపోయాక మైక్రోఫోన్‌ను పూర్తిగా ఆఫ్ చేస్తున్నాం
         if (mediaStreamRef.current) {
           mediaStreamRef.current.getTracks().forEach((track) => track.stop());
           mediaStreamRef.current = null;
@@ -89,10 +85,8 @@ export default function AIProductListing() {
     <div className="min-h-screen p-4 md:p-6 bg-[#FBF7F2] text-[#1E1612]">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 max-w-7xl mx-auto items-start">
         
-        {/* LEFT PANEL */}
         <div className="bg-white border border-[#F0E6D8] rounded-[24px] p-5 md:p-6 space-y-6 shadow-sm hover:shadow-md transition">
           
-          {/* UPLOAD SECTION */}
           <div>
             <h3 className="text-xs font-bold text-[#4B5563] tracking-wider uppercase mb-3">
               Step 1 — Upload Product Images
@@ -118,7 +112,6 @@ export default function AIProductListing() {
               />
             </label>
 
-            {/* PREVIEWS */}
             <div className="flex gap-3 flex-wrap mt-4">
               {previews.map((img, i) => (
                 <div key={img} className="relative group">
@@ -138,7 +131,6 @@ export default function AIProductListing() {
             </div>
           </div>
 
-          {/* INPUT SECTION */}
           <div>
             <h3 className="text-xs font-bold text-[#4B5563] tracking-wider uppercase mb-2">
               Step 2 — Voice / Text Input
@@ -165,7 +157,6 @@ export default function AIProductListing() {
             </div>
           </div>
 
-          {/* LANGUAGE SECTION */}
           <div>
             <h3 className="text-xs font-bold text-[#4B5563] tracking-wider uppercase mb-2">
               Step 3 — Target Language
@@ -187,7 +178,6 @@ export default function AIProductListing() {
             </div>
           </div>
 
-          {/* GENERATE BUTTON */}
           <button
             onClick={generateAI}
             className="w-full bg-[#8B3A2A] text-white py-3 rounded-xl font-bold hover:bg-[#6D2D22] transition shadow-sm hover:shadow"
@@ -197,7 +187,6 @@ export default function AIProductListing() {
 
         </div>
 
-        {/* RIGHT PANEL (PREVIEW) */}
         <div className="bg-white border border-[#F0E6D8] rounded-[24px] p-5 md:p-6 shadow-sm min-w-0">
           {!generated ? (
             <div className="text-center py-12 border-2 border-dashed border-[#F0E6D8]/60 rounded-[20px] bg-[#FBF7F2]/30">

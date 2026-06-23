@@ -32,15 +32,15 @@ function Register() {
   };
 
   return (
-    // బ్యాక్‌గ్రౌండ్ మరియు సాఫ్ట్ ప్యాడింగ్
+   
     <div className="min-h-screen bg-[#FAF6F0] flex items-center justify-center p-4 sm:p-6 md:p-10 selection:bg-[#8B3A2A]/20">
       
-      {/* మెయిన్ కార్డ్ కంటైనర్ - మొబైల్‌లో ఫుల్ విడ్త్, లార్జ్ స్క్రీన్స్‌లో 2 కాలమ్స్ గ్రిడ్ */}
+      
       <div className="w-full max-w-5xl bg-white rounded-[28px] shadow-[0_10px_40px_rgba(139,58,42,0.05)] border border-[#EFE6DB] overflow-hidden transition-all">
         
         <div className="grid grid-cols-1 md:grid-cols-2">
 
-          {/* LEFT SIDE: WELCOME BANNER (మొబైల్‌లో ఇది పైభాగాన చిన్నగా మారుతుంది) */}
+          
           <div className="bg-[#FCFAF7] flex flex-col justify-center items-center p-8 md:p-12 border-b md:border-b-0 md:border-r border-[#EFE6DB] text-center">
 
             <div className="text-5xl md:text-6xl mb-4 animate-bounce duration-1000">🛍️</div>
@@ -75,7 +75,7 @@ function Register() {
 
               <form onSubmit={handleRegister} className="space-y-4">
 
-                {/* FIRST NAME & LAST NAME - టాబ్స్/డెస్క్‌టాప్‌లో పక్కపక్కన వస్తాయి, మొబైల్‌లో ఒకదాని కింద ఒకటి వస్తాయి */}
+               
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1">
                     <label className="text-[11px] font-bold text-gray-400 uppercase tracking-wider pl-1">First Name</label>

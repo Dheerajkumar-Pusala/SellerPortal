@@ -30,7 +30,7 @@ export default function SellerProfile() {
 
     const url = URL.createObjectURL(file);
 
-    // మెమరీ లీక్ అవ్వకుండా పాత ప్రివ్యూ URLని క్లీన్ (Revoke) చేస్తున్నాం
+    
     if (type === "profile") {
       if (profileImg) URL.revokeObjectURL(profileImg);
       setProfileImg(url);

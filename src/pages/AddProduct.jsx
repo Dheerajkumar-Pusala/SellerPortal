@@ -34,6 +34,9 @@ export default function AddProduct() {
     const updatedImages = [...(form.images || []), ...files];
     setForm({ ...form, images: updatedImages });
 
+    // Revoke old preview URLs to prevent memory leaks
+    previews.forEach((url) => URL.revokeObjectURL(url));
+
     const previewUrls = updatedImages.map((file) =>
       URL.createObjectURL(file)
     );
@@ -48,6 +51,9 @@ export default function AddProduct() {
       ...form,
       images: updatedImages,
     });
+
+    // Revoke old preview URLs to prevent memory leaks
+    previews.forEach((url) => URL.revokeObjectURL(url));
 
     const previewUrls = updatedImages.map((file) =>
       URL.createObjectURL(file)
@@ -82,21 +88,21 @@ export default function AddProduct() {
   return (
     <div className="w-full max-w-4xl mx-auto px-1 sm:px-4 space-y-6">
       
-      {/* Container - మొబైల్ లో ప్యాడింగ్ తగ్గించబడింది */}
+      {/* Main Form Card Container */}
       <div className="bg-white rounded-[20px] md:rounded-[24px] shadow-sm border border-[#F0E6D8] p-4 md:p-8">
 
-        {/* Title - రెస్పాన్సివ్ గా మార్చబడింది */}
+        {/* Header Section */}
         <div className="mb-6">
           <h1
             className="text-2xl md:text-4xl font-bold text-[#8B3A2A]"
-            style={{ fontFamily: "Playfair Display" }}
+            style={{ fontFamily: "Playfair Display, serif" }}
           >
             Add Product
           </h1>
           <p className="text-xs md:text-sm text-gray-500 mt-0.5">Create and list a new traditional product.</p>
         </div>
 
-        {/* Product Title */}
+        {/* Product Title Input */}
         <div className="mb-4 md:mb-5">
           <label className="block mb-1.5 text-sm font-medium text-[#1E1612]">
             Product Title *
@@ -110,7 +116,7 @@ export default function AddProduct() {
           />
         </div>
 
-        {/* Category & Sub Category - మొబైల్ లో ఒకదాని కింద ఒకటి, టాబ్/ల్యాప్‌టాప్ లో పక్కపక్కన */}
+        {/* Category & Sub-Category Fields */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4 md:mb-5">
           <div>
             <label className="block mb-1.5 text-sm font-medium text-[#1E1612]">
@@ -139,7 +145,7 @@ export default function AddProduct() {
           </div>
         </div>
 
-        {/* Price, Stock, SKU - మొబైల్ లో విడివిడిగా, టాబ్ లో 3 కాలమ్స్ */}
+        {/* Pricing & Inventory Fields */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4 md:mb-5">
           <div>
             <label className="block mb-1.5 text-sm font-medium text-[#1E1612]">Price *</label>
@@ -177,7 +183,7 @@ export default function AddProduct() {
           </div>
         </div>
 
-        {/* Description */}
+        {/* Description Field */}
         <div className="mb-4 md:mb-5">
           <label className="block mb-1.5 text-sm font-medium text-[#1E1612]">
             Description
@@ -192,7 +198,7 @@ export default function AddProduct() {
           />
         </div>
 
-        {/* Extra Details */}
+        {/* Physical Attributes & Origin Details */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
           <div>
             <label className="block mb-1.5 text-sm font-medium text-[#1E1612]">Weight (g)</label>
@@ -228,7 +234,7 @@ export default function AddProduct() {
           </div>
         </div>
 
-        {/* Image Upload Area */}
+        {/* Image Management Area */}
         <div className="mb-6 border-t border-[#F0E6D8] pt-5">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-4">
             <div>
@@ -250,7 +256,7 @@ export default function AddProduct() {
             </label>
           </div>
 
-          {/* Previews Grid */}
+          {/* Image Previews Display Grid */}
           <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-3">
             {previews.map((img, idx) => (
               <div key={idx} className="relative aspect-square w-full">
@@ -271,7 +277,7 @@ export default function AddProduct() {
           </div>
         </div>
 
-        {/* Action Buttons - మొబైల్ లో ఒకదాని కింద ఒకటి నీట్ గా సెట్ అవుతాయి */}
+        {/* Action Button Controls */}
         <div className="flex flex-col sm:flex-row gap-3 border-t border-[#F0E6D8] pt-5">
           <button
             onClick={handlePublish}
@@ -296,7 +302,6 @@ export default function AddProduct() {
         </div>
 
       </div>
-
     </div>
   );
 }

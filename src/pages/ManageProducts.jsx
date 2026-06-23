@@ -47,7 +47,7 @@ export default function ManageProducts() {
   return (
     <div className="w-full max-w-7xl mx-auto px-1 sm:px-4 space-y-4 md:space-y-6">
       
-      {/* Title - రెస్పాన్సివ్ ప్యాడింగ్ మరియు సైజింగ్ */}
+      
       <div>
         <h1
           className="text-2xl md:text-4xl font-bold text-[#8B3A2A]"
@@ -58,11 +58,11 @@ export default function ManageProducts() {
         <p className="text-xs md:text-sm text-gray-500 mt-0.5">Manage, filter, and update your product inventory.</p>
       </div>
 
-      {/* Top Bar - మొబైల్, టాబ్లెట్ అండ్ ల్యాప్‌టాప్ ఫ్రెండ్లీ లేఅవుట్ */}
+      
       <div className="bg-white rounded-[20px] md:rounded-[24px] shadow-sm border border-[#F0E6D8] p-4 md:p-5">
         <div className="flex flex-col md:flex-row gap-3 md:gap-4 justify-between items-stretch md:items-center">
           
-          {/* Search Box - టాబ్లెట్లలో కూడా సరైన స్పేస్ తీసుకుంటుంది */}
+          
           <div className="w-full md:max-w-md">
             <input
               type="text"
@@ -73,7 +73,7 @@ export default function ManageProducts() {
             />
           </div>
 
-          {/* Filters & Action Buttons - మొబైల్/టాబ్లెట్ లో సమానంగా డివైడ్ అవుతాయి */}
+          
           <div className="flex gap-2 sm:gap-3 w-full md:w-auto">
             <select
               value={filter}
@@ -108,7 +108,7 @@ export default function ManageProducts() {
           </h2>
         </div>
 
-        {/* Responsive Table Wrapper - min-w అడ్జస్ట్ చేయడం ద్వారా టాబ్లెట్ లో బ్యూటిఫుల్ గా ఉంటుంది */}
+       
         <div className="overflow-x-auto w-full">
           <table className="w-full min-w-[800px] border-collapse">
             

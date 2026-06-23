@@ -125,7 +125,7 @@ export default function OrderManagement() {
     return "pending";
   };
 
-  // ట్యాబ్ మార్చినప్పుడు కుడివైపు పాత సెలెక్టెడ్ ఆర్డర్ క్లియర్ అవ్వడానికి ఫంక్షన్
+  
   const handleTabChange = (tab) => {
     setActiveTab(tab);
     setSelectedOrder(null); 
@@ -161,7 +161,7 @@ export default function OrderManagement() {
             className="w-full border border-[#F0E6D8] px-4 py-2.5 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#D4A24C] bg-white shadow-sm"
           />
 
-          {/* Tabs - మొబైల్ స్క్రీన్స్ లో విరిగిపోకుండా పక్కకి స్క్రోల్ అయ్యేలా చేసాను */}
+          
           <div className="flex overflow-x-auto pb-1 gap-2 no-scrollbar snap-x">
             {tabs.map((tab) => (
               <button
@@ -274,7 +274,7 @@ export default function OrderManagement() {
                 {trackingSteps.map((step, i) => {
                   const state = getStepStatus(step, selectedOrder.status);
 
-                  // Returns ఉన్నప్పుడు ఈ టైమ్‌లైన్ వర్తించదు కాబట్టి క్లీన్ చెక్
+                  
                   if (selectedOrder.status === "Returns") {
                     return null;
                   }
@@ -315,7 +315,7 @@ export default function OrderManagement() {
                   );
                 })}
 
-                {/* ఒకవేళ ఆర్డర్ 'Returns' లో ఉంటే టైమ్‌లైన్ బదులు ప్రత్యేక బ్యాడ్జ్ చూపిస్తాం */}
+                
                 {selectedOrder.status === "Returns" && (
                   <div className="bg-red-50 text-red-700 p-3 rounded-xl border border-red-100 text-xs">
                     <strong>Order Returned:</strong> This order has been flagged for reverse logistics. Timeline is suspended.

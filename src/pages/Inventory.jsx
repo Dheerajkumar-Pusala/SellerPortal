@@ -50,7 +50,7 @@ export default function Inventory() {
   return (
     <div className="w-full max-w-7xl mx-auto px-1 sm:px-4 space-y-5 md:space-y-6">
 
-      {/* Header - రెస్పాన్సివ్ టైటిల్ */}
+      
       <div>
         <h1
           className="text-2xl md:text-4xl font-bold text-[#8B3A2A]"
@@ -61,7 +61,7 @@ export default function Inventory() {
         <p className="text-xs md:text-sm text-gray-500 mt-0.5">Monitor and control your traditional craft stocks.</p>
       </div>
 
-      {/* Stats Cards - మొబైల్ లో 2 కాలమ్స్, టాబ్/ల్యాప్‌టాప్ లో 4 కాలమ్స్ లాగా మారుతుంది */}
+      
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6">
 
         <div className="bg-white rounded-[20px] md:rounded-[24px] shadow-sm border border-[#F0E6D8] p-4 md:p-6">
@@ -114,7 +114,7 @@ export default function Inventory() {
           </h2>
         </div>
 
-        {/* Responsive Table Wrap - టాబ్స్ లో అక్షరాలు విరిగిపోకుండా సైడ్ స్క్రోలింగ్ అవుతుంది */}
+       
         <div className="overflow-x-auto w-full">
 
           <table className="w-full min-w-[650px] border-collapse">
